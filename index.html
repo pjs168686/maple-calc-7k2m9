@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111522">
+<meta name="description" content="메이플스토리 캐시 아이템의 메소 환산 금액과 회수율을 계산하고 시세를 기록하는 개인용 계산기">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>메이플 회수율</title>
+<style>
+:root{color-scheme:dark;--bg:#10131b;--panel:#191e2a;--panel2:#111722;--text:#f4f6fb;--muted:#9ba6b8;--line:#30394b;--accent:#9b8cff;--green:#58d6a0;--red:#ff7d87;--yellow:#f3c969}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#28214b 0,transparent 42%),linear-gradient(145deg,#111522,#0e1118 60%,#17142a);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;min-height:100dvh;padding-bottom:env(safe-area-inset-bottom)}
+button,input{font:inherit}button{border:0;border-radius:12px;padding:12px 14px;font-weight:800;font-size:13px;cursor:pointer;min-height:42px}button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:980px;margin:auto;padding:22px 16px 42px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:11px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#b7aaff,#6b5bd6);display:grid;place-items:center;font-size:23px;font-weight:950;color:#171329;box-shadow:0 8px 24px #7969e044}.eyebrow{font-size:10px;color:#b6aaff;letter-spacing:.14em;font-weight:900}.title{font-size:22px;font-weight:900;letter-spacing:-.05em}.sub{color:var(--muted);font-size:12px;margin-top:2px}.install{background:#2a3345;color:#fff;border:1px solid #46516a;white-space:nowrap}.grid{display:grid;grid-template-columns:1.03fr .97fr;gap:14px}.panel{background:rgba(25,30,42,.96);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 14px 40px #0002;min-width:0}.panel h2{font-size:15px;margin:0 0 14px}.field{margin-bottom:12px}.field label{display:block;color:var(--muted);font-size:12px;font-weight:700;margin-bottom:6px}.inputrow{display:flex;align-items:center;background:var(--panel2);border:1px solid #374156;border-radius:11px;padding:0 12px;min-width:0}.inputrow:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px #9b8cff20}.inputrow input{width:100%;min-width:0;background:transparent;border:0;outline:0;color:var(--text);font-size:16px;font-weight:750;padding:12px 0}.unit{color:var(--muted);font-size:12px;padding-left:8px;white-space:nowrap}.hint{color:#8290a5;font-size:11px;line-height:1.5;margin-top:5px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:5px}.primary{background:linear-gradient(135deg,#b3a5ff,#8270f0);color:#151329}.secondary{background:#2a3345;color:var(--text);border:1px solid #3b465b}.danger{background:#39252e;color:#ff9ca4;border:1px solid #613642}.ratebox{background:linear-gradient(135deg,#292449,#25233b);border:1px solid #51477f;border-radius:15px;padding:17px;margin-bottom:11px}.rate-label{color:#c1b9ff;font-size:12px;font-weight:750}.rate{font-size:clamp(34px,8vw,42px);font-weight:950;letter-spacing:-.06em;margin:5px 0}.good{color:var(--green)}.bad{color:var(--red)}.neutral{color:var(--yellow)}.profit{font-size:13px;font-weight:750}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px}.metric{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:11px;min-width:0}.metric span{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}.metric strong{font-size:15px;overflow-wrap:anywhere}.formula{color:#8792a6;font-size:10px;line-height:1.65;margin-top:11px}.section{margin-top:14px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:11px}.sectionhead h2{margin:0;font-size:15px}.savedgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.saveditem,.historycard{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}.savedname{font-size:13px;font-weight:850;line-height:1.4;overflow-wrap:anywhere;margin-bottom:6px}.savedmeta{font-size:11px;color:var(--muted);line-height:1.7}.savedmeta b{color:var(--text)}.savedactions{display:flex;gap:6px;margin-top:9px}.savedactions button{flex:1;padding:8px;font-size:11px;min-height:36px}.empty{color:#8490a4;font-size:12px;padding:17px 5px;text-align:center;background:var(--panel2);border:1px dashed var(--line);border-radius:12px;grid-column:1/-1}.historygrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.historycard h3{font-size:12px;margin:0}.savebar{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-bottom:9px}.entries{display:flex;flex-direction:column;gap:6px;max-height:230px;overflow:auto}.entry{display:flex;justify-content:space-between;align-items:center;gap:7px;padding:8px;background:#1b2331;border-radius:9px}.entry time{font-size:10px;color:var(--muted)}.entry strong{font-size:12px;overflow-wrap:anywhere}.entry button{padding:5px 8px;min-height:30px;font-size:10px}.footer{color:#69758a;font-size:10px;text-align:center;margin-top:15px;line-height:1.7}.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#2b3447;color:white;padding:11px 15px;border:1px solid #56617a;border-radius:12px;font-size:12px;box-shadow:0 8px 30px #0007;z-index:10;max-width:90%;text-align:center}.hidden{display:none!important}
+@media(max-width:700px){.wrap{padding:15px 12px 30px}.grid,.historygrid{grid-template-columns:1fr}.panel{padding:15px}.savedgrid{grid-template-columns:1fr}.title{font-size:20px}.sub{font-size:11px}.pill{display:none}.install{font-size:11px;padding:9px 10px;min-height:38px}.panel.result{padding-bottom:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="logo">M</div><div><div class="eyebrow">MAPLE TOOL</div><div class="title">메이플 회수율</div><div class="sub">캐시 아이템의 메소 환산 가치와 회수율 계산</div></div></div>
+ <button class="install hidden" id="installBtn">앱 설치</button>
+</header>
+<main class="grid">
+<section class="panel">
+ <h2>회수율 계산</h2>
+ <div class="field"><label for="rate">메소 시세 · 1억 메소당</label><div class="inputrow"><input id="rate" type="number" min="0" step="1" value="1400" inputmode="decimal"><span class="unit">원</span></div></div>
+ <div class="field"><label for="name">아이템 이름</label><div class="inputrow"><input id="name" type="text" maxlength="60" placeholder="예: 플래티넘 카르마의 가위"></div></div>
+ <div class="field"><label for="cash">캐시 아이템 현금 구매가</label><div class="inputrow"><input id="cash" type="number" min="0" step="1" placeholder="예: 5900" inputmode="numeric"><span class="unit">원</span></div></div>
+ <div class="field"><label for="itemMeso">아이템 시세 · 메소 기준</label><div class="inputrow"><input id="itemMeso" type="number" min="0" step="0.01" placeholder="예: 2.9" inputmode="decimal"><span class="unit">억 메소</span></div><div class="hint">아이템을 메소로 판매했을 때의 가치를 억 단위로 입력하세요.</div></div>
+ <div class="actions"><button class="primary" id="saveItem">아이템 저장</button><button class="secondary" id="clearForm">입력 초기화</button></div>
+ <div class="hint">저장한 아이템은 아래 목록에서 불러올 수 있습니다. 같은 이름으로 저장하면 기존 정보가 갱신됩니다.</div>
+</section>
+<section class="panel result">
+ <h2>계산 결과</h2>
+ <div class="ratebox"><div class="rate-label">예상 회수율</div><div class="rate neutral" id="recovery">—%</div><div class="profit" id="profit">구매가와 아이템 시세를 입력하세요.</div></div>
+ <div class="metrics">
+  <div class="metric"><span>메소 환산 금액</span><strong id="value">—</strong></div>
+  <div class="metric"><span>현금 구매가</span><strong id="cost">—</strong></div>
+  <div class="metric"><span>예상 손익</span><strong id="gain">—</strong></div>
+  <div class="metric"><span>아이템 메소 가치</span><strong id="meso">—</strong></div>
+ </div>
+ <div class="formula">환산 금액 = 아이템 시세(억) × 메소 시세(원/억)<br>회수율 = 환산 금액 ÷ 현금 구매가 × 100</div>
+</section>
+</main>
+<section class="panel section">
+ <div class="sectionhead"><h2>저장한 아이템</h2><span class="hint">선택하면 입력란에 적용</span></div>
+ <div class="savedgrid" id="savedItems"></div>
+</section>
+<section class="panel section">
+ <div class="sectionhead"><h2>시세 기록</h2><span class="hint">날짜와 시간이 자동 저장됩니다.</span></div>
+ <div class="historygrid">
+  <div class="historycard"><div class="savebar"><h3>메소 시세 기록</h3><button class="secondary" id="saveRate" style="padding:7px 9px;min-height:34px;font-size:10px">현재 시세 저장</button></div><div class="entries" id="rateEntries"></div></div>
+  <div class="historycard"><div class="savebar"><h3>아이템 시세 기록</h3><button class="secondary" id="saveItemRate" style="padding:7px 9px;min-height:34px;font-size:10px">현재 시세 저장</button></div><div class="entries" id="itemEntries"></div></div>
+ </div>
+ <div class="hint" style="margin-top:10px">메소 시세와 아이템 시세는 별도로 기록됩니다. 아이템을 불러온 뒤 아이템 시세를 저장하면 가격 변동을 추적할 수 있습니다.</div>
+</section>
+<div class="footer">실제 거래 수수료, 판매 가능 여부, 시세 변동에 따른 차이는 반영하지 않는 단순 환산 계산기입니다.<br>기록은 현재 기기의 브라우저에 저장됩니다. 브라우저 데이터 삭제 시 기록이 사라질 수 있습니다.</div>
+</div>
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+<script>
+const $=id=>document.getElementById(id), money=n=>Math.round(n).toLocaleString('ko-KR')+'원', fmt=n=>Number(n).toLocaleString('ko-KR',{maximumFractionDigits:2});
+let savedItems=[],rateHistory=[],itemHistory=[],deferredInstall=null;
+function read(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return []}}
+savedItems=read('mapleSavedItems');rateHistory=read('mapleRateHistory');itemHistory=read('mapleItemHistory');
+$('rate').value=localStorage.getItem('mapleCurrentRate')||'1400';
+function toast(s){const t=$('toast');t.textContent=s;t.classList.remove('hidden');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.add('hidden'),2300)}
+function stamp(){return new Date().toLocaleString('ko-KR',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});}
+function calc(){
+ const r=Number($('rate').value),c=Number($('cash').value),m=Number($('itemMeso').value),valid=r>0&&c>0&&$('cash').value!==''&&m>=0&&$('itemMeso').value!=='';
+ const v=r*m,p=valid?v-c:null,rec=valid?v/c*100:null;
+ $('recovery').textContent=p===null?'—%':rec.toFixed(1)+'%';$('recovery').className='rate '+(p===null?'neutral':rec>=100?'good':'bad');
+ $('profit').textContent=p===null?'구매가와 아이템 시세를 입력하세요.':(p>0?'+':'')+money(p)+(p>0?' 회수 초과':p<0?' 미회수':' 손익 없음');
+ $('value').textContent=valid?money(v):'—';$('cost').textContent=c>0?money(c):'—';$('gain').textContent=p===null?'—':(p>0?'+':'')+money(p);$('gain').className=p===null?'':p>=0?'good':'bad';$('meso').textContent=$('itemMeso').value!==''&&m>=0?fmt(m)+'억':'—';
+}
+function persist(){localStorage.setItem('mapleSavedItems',JSON.stringify(savedItems));localStorage.setItem('mapleRateHistory',JSON.stringify(rateHistory));localStorage.setItem('mapleItemHistory',JSON.stringify(itemHistory));}
+function renderSaved(){
+ const root=$('savedItems');root.innerHTML='';
+ if(!savedItems.length){const e=document.createElement('div');e.className='empty';e.textContent='저장된 아이템이 없습니다. 위에서 아이템 정보를 입력하고 저장해 보세요.';root.append(e);return;}
+ savedItems.forEach((it,i)=>{
+  const card=document.createElement('div');card.className='saveditem';const n=document.createElement('div');n.className='savedname';n.textContent=it.name;
+  const meta=document.createElement('div');meta.className='savedmeta';meta.innerHTML='현금 구매가 <b>'+money(it.cash)+'</b><br>아이템 시세 <b>'+fmt(it.meso)+'억 메소</b>';
+  const actions=document.createElement('div');actions.className='savedactions';const load=document.createElement('button');load.className='secondary';load.textContent='불러오기';load.onclick=()=>{$('name').value=it.name;$('cash').value=it.cash;$('itemMeso').value=it.meso;calc();window.scrollTo({top:0,behavior:'smooth'});};
+  const del=document.createElement('button');del.className='danger';del.textContent='삭제';del.onclick=()=>{if(confirm('「'+it.name+'」 아이템을 삭제할까요?')){savedItems.splice(i,1);persist();renderAll();}};actions.append(load,del);card.append(n,meta,actions);root.append(card);
+ });
+}
+function renderHistory(id,arr,kind){
+ const root=$(id);root.innerHTML='';
+ if(!arr.length){const e=document.createElement('div');e.className='empty';e.textContent='저장된 기록이 없습니다.';root.append(e);return;}
+ arr.forEach((x,i)=>{const row=document.createElement('div');row.className='entry';const left=document.createElement('div'),t=document.createElement('time');t.textContent=x.date;const br=document.createElement('br'),v=document.createElement('strong');v.textContent=kind==='rate'?fmt(x.value)+'원 / 억':(x.name?x.name+' · ':'')+fmt(x.value)+'억';left.append(t,br,v);
+ const del=document.createElement('button');del.className='danger';del.textContent='삭제';del.onclick=()=>{arr.splice(i,1);persist();renderAll();};row.append(left,del);root.append(row);});
+}
+function renderAll(){renderSaved();renderHistory('rateEntries',rateHistory,'rate');renderHistory('itemEntries',itemHistory,'item');}
+$('rate').addEventListener('input',()=>{localStorage.setItem('mapleCurrentRate',$('rate').value);calc();});['cash','itemMeso'].forEach(id=>$(id).addEventListener('input',calc));
+$('saveItem').onclick=()=>{const name=$('name').value.trim(),cash=Number($('cash').value),meso=Number($('itemMeso').value);if(!name||!(cash>0)||$('itemMeso').value===''||meso<0){toast('아이템 이름, 현금 구매가, 아이템 시세를 입력해 주세요.');return;}
+ const idx=savedItems.findIndex(x=>x.name.toLowerCase()===name.toLowerCase()),obj={name,cash,meso,updated:stamp()};if(idx>=0){if(!confirm('이미 저장된 아이템입니다. 기존 정보를 새 값으로 갱신할까요?'))return;savedItems[idx]=obj;}else savedItems.unshift(obj);persist();renderSaved();toast(idx>=0?'아이템 정보가 갱신됐습니다.':'아이템이 저장됐습니다.');};
+$('clearForm').onclick=()=>{$('name').value='';$('cash').value='';$('itemMeso').value='';calc();};
+$('saveRate').onclick=()=>{const v=Number($('rate').value);if(!(v>0)){toast('메소 시세를 입력해 주세요.');return;}rateHistory.unshift({date:stamp(),value:v});persist();renderAll();toast('메소 시세를 저장했습니다.');};
+$('saveItemRate').onclick=()=>{const v=Number($('itemMeso').value);if($('itemMeso').value===''||v<0){toast('아이템 시세를 입력해 주세요.');return;}itemHistory.unshift({date:stamp(),name:$('name').value.trim(),value:v});persist();renderAll();toast('아이템 시세를 저장했습니다.');};
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('installBtn').classList.remove('hidden');});
+$('installBtn').addEventListener('click',async()=>{if(!deferredInstall){toast('브라우저 메뉴에서 홈 화면에 추가를 선택해 주세요.');return;}deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$('installBtn').classList.add('hidden');});
+window.addEventListener('appinstalled',()=>toast('홈 화면에 앱이 설치됐습니다.'));
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+calc();renderAll();
+</script>
+</body></html>
